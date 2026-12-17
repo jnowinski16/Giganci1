@@ -1,50 +1,49 @@
-"use strict";
+'use strict'
 
-let stickers = [
-    "Lew",
-    "Panda",
-    "Delfin",
-    "Tygrys",
-    "Żółw",
-    "Zebra",
-    "Ośmiornica",
-    "Lampart",
-    "Kameleon",
-    "Gekon",
-    "Orzeł",
-    "Jastrząb"
-]
+let attempts = 0;
 
-console.log(stickers[0]);
-console.log(stickers.length);
+let passwordInput = document.getElementById("password-input");
+let checkBtn = document.getElementById("check-btn");
+let message = document.getElementById("message");
+let secret = document.getElementById("secret");
 
-function drawSticker(){
-    let index = Math.floor(Math.random() * stickers.length);
-    return stickers[index];
-}
+checkBtn.addEventListener("click", function () {
+    let password =passwordInput.value;
 
-function drawRank(){
-    let roll = Math.random()
-    if (roll < 0.05) return "Legendarna";
-    if (roll < 0.2) return "Epicka";
-    if (roll < 0.4) return "SuperRzadka";
-    if (roll < 0.1) return "Mityczna";
-    return "Rzadka";
-}
+    document.body.classList.remove("gradient", "denied");
 
-let counter = 0;
-let table = document.getElementById("album");
+    if (password === "agent007") {
+        message.textContent = "Dostęp przyznany!";
+        secret.classList.remove("hidden");
+        document.body.classList.add("granted");
+    } else {
+        attempts += 1;
+        message.textContent = "Złe hasło biedaku, spływaj! Próba: " + attempts;
+        secret.classList.add("hidden");
+        document.body.classList.add("denied");
+    }
+});
 
-function addToAlbum(){
-    let sticker = drawSticker();
-    let rank = drawRank();
-    counter = counter +1;
-    let row = table.insertRow();
-    row.insertCell().textContent = counter;
-    row.insertCell().textContent = sticker;
-    row.insertCell().textContent = rank;
-    row.classList.add(rank);
-}
 
-let btn = document.getElementById("draw-btn");
-btn.addEventListener("click", addToAlbum);
+let captchaInput = document.getElementById("captcha-input");
+let captchaBtn = document.getElementById("captcha-btn");
+let captchaMessage = document.getElementById("captcha-message");
+
+captchaBtn.addEventListener("click", function () {
+let captcha = Number(captchaInput.value)
+if (captcha > 10) {
+	captchaMessage.textContent = "Captcha poprawna!";
+	captchaMessage.classList.remove("error");
+	captchaMessage.classList.add("success");
+  } else {
+	captchaMessage.textContent = "Captcha niepoprawna!";
+	captchaMessage.classList.remove("success");
+	captchaMessage.classList.add("error");
+  }
+});
+
+captchaInput.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+	captchaBtn.click();
+  }
+});

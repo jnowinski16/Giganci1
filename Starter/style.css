@@ -1,33 +1,59 @@
 body {
-  font-family: sans-serif;
-  text-align: center;
-  margin: 40px;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #1a1a2e;
+  color: #e0e0e0;
 }
 
-table { margin: 20px auto; border-collapse: collapse; }
-th, td { border: 1px solid #333; padding: 8px 16px; }
+#container {
+  text-align: center;
+  padding: 40px;
+  border-radius: 12px;
+  background-color: #16213e;
+}
 
-th { background-color: #f0a030; color: white; }
+input {
+  padding: 10px;
+  font-size: 16px;
+  border: 2px solid #0f3460;
+  border-radius: 8px;
+  background-color: #1a1a2e;
+  color: #e0e0e0;
+}
 
 button {
   padding: 10px 20px;
   font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #e94560;
+  color: white;
   cursor: pointer;
 }
 
-.Rzadka td{
-  background-color: rgb(0, 215, 0);
-}
-.SuperRzadka td{
-  background-color: rgb(0, 75, 215);
-}
-.Epicka td{
-  background-color: rgb(185, 0, 215);
-}
-.Mityczna td{
-  background-color: rgb(255, 0, 0);
-}
-.Legendarna td{
-  background-color: rgb(210, 210, 0);
+.hidden {
+  display: none;
 }
 
+.granted {
+  background-color: #1b4332;
+}
+
+.denied {
+  background-color: #641220;
+}
+
+#message {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.captcha-question {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color:#e94560;
+}
